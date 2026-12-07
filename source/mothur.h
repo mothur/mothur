@@ -195,6 +195,17 @@ static inline void gobble(In& f) {
     if(!f.eof()) { f.putback(d); }
 }
 
+//skip white space and ';' comment lines before a fasta record (original Pearson fasta format)
+template <typename In>
+static inline void gobbleFastaComments(In& f) {
+    gobble(f);
+    while (f.peek() == ';') {
+        int c;
+        while (((c = f.get()) != EOF) && (c != '\n') && (c != '\r')) { ; }
+        gobble(f);
+    }
+}
+
 /**************************************************************************************************/
 
 template <typename Out>

@@ -110,5 +110,31 @@ TEST(Test_Container_Sequence, setGets) {
 }
 
 /**************************************************************************************************/
+//';' comment lines before the first record are skipped (original Pearson fasta format)
+TEST(Test_Container_Sequence, LeadingCommentLines) {
+    string fasta = ";a comment\n;another comment\n\n>seq1 first\nATGC\nGTCA\n>seq2\nTTTT\n";
+
+    istringstream in(fasta);
+    Sequence seq1(in);
+    EXPECT_EQ("seq1", seq1.getName());
+    EXPECT_EQ("ATGCGTCA", seq1.getAligned());
+    Sequence seq2(in);
+    EXPECT_EQ("seq2", seq2.getName());
+    EXPECT_EQ("TTTT", seq2.getAligned());
+
+    string filename = "test_leading_comment_lines.fasta";
+    ofstream out(filename.c_str()); out << fasta; out.close();
+    ifstream inFile(filename.c_str());
+    Sequence seq3(inFile); gobble(inFile);
+    EXPECT_EQ("seq1", seq3.getName());
+    EXPECT_EQ("ATGCGTCA", seq3.getAligned());
+    Sequence seq4(inFile); gobble(inFile);
+    EXPECT_EQ("seq2", seq4.getName());
+    EXPECT_EQ("TTTT", seq4.getAligned());
+    EXPECT_TRUE(inFile.eof());
+    inFile.close();
+    remove(filename.c_str());
+}
+/**************************************************************************************************/
 
 

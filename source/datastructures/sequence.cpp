@@ -276,6 +276,7 @@ string Sequence::getSequenceName(ifstream& fastaFile) {
 	try {
 		string name = "";
 		
+        gobbleFastaComments(fastaFile);
         fastaFile >> name;
 		
 		if (name.length() != 0) { 
@@ -299,6 +300,7 @@ string Sequence::getSequenceName(boost::iostreams::filtering_istream& fastaFile)
     try {
         string name = "";
         
+        gobbleFastaComments(fastaFile);
         fastaFile >> name;
         
         if (name.length() != 0) {
@@ -322,6 +324,7 @@ string Sequence::getSequenceName(istringstream& fastaFile) {
 	try {
 		string name = "";
 		
+        gobbleFastaComments(fastaFile);
         fastaFile >> name;
 		
 		if (name.length() != 0) { 

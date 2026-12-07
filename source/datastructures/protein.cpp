@@ -228,6 +228,7 @@ string Protein::getProteinName(ifstream& fastaFile) {
     try {
         string name = "";
         
+        gobbleFastaComments(fastaFile);
         fastaFile >> name;
         
         if (name.length() != 0) {
@@ -251,6 +252,7 @@ string Protein::getSequenceName(boost::iostreams::filtering_istream& fastaFile) 
     try {
         string name = "";
         
+        gobbleFastaComments(fastaFile);
         fastaFile >> name;
         
         if (name.length() != 0) {
@@ -274,6 +276,7 @@ string Protein::getProteinName(istringstream& fastaFile) {
     try {
         string name = "";
         
+        gobbleFastaComments(fastaFile);
         fastaFile >> name;
         
         if (name.length() != 0) {
